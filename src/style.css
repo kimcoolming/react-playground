@@ -9,3 +9,43 @@ h2 { font-size: 20px; font-weight: 600; }
 .btn--secondary { background: white; border-color: #cbd5e1; color: #243047; }
 .btn--danger { background: #dc2626; color: white; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+/* Badge - 공통 */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  
+  /* Badge - 상태 */
+  .badge--success {
+    background-color: #dcfce7;
+    color: #15803d;
+  }
+  
+  .badge--warning {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+  
+  .badge--danger {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+  
+  /* Badge - 크기 */
+  .badge--small {
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+  
+  .badge--medium {
+    padding: 5px 12px;
+    font-size: 14px;
+  }
+  
+  .badge--large {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
