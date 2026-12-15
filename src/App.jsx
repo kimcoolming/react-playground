@@ -1,5 +1,7 @@
 import Button from "./lessons/01-props/Button";
 import Badge from "./lessons/01-props/Badge";
+import Toggle from "./lessons/02-state/Toggle";
+import Accordion from "./lessons/02-state/Accordion";
 export default function App() {
   return (
     <main>
@@ -16,11 +18,31 @@ export default function App() {
           처리 중
         </Button>
       </div>
-
-      <div className="examples">   
-        <Badge type="success" size="small">정상</Badge>
+      <h2>01. Props — 뱃지</h2>
+      <div className="examples">
+        <Badge type="success" size="small">
+          정상
+        </Badge>
         <Badge>확인 필요</Badge>
-        <Badge type="danger" size="large">오류 발생</Badge>
+        <Badge type="danger" size="large">
+          오류 발생
+        </Badge>
+      </div>
+      <h2>02. State — 토글 버튼</h2>
+      <Toggle />
+      <h2>02. State — 아코디언</h2>
+      <div className="faq-list">
+        <Accordion question="배송 기간은 얼마나 걸리나요?">
+          주문 후 영업일 기준 7~14일 정도 소요됩니다.
+        </Accordion>
+
+        <Accordion question="교환 및 반품이 가능한가요?">
+          상품 수령 후 7일 이내에 신청할 수 있습니다.
+        </Accordion>
+
+        <Accordion question="배송비는 얼마인가요?">
+          상품별 배송비가 다릅니다.
+        </Accordion>
       </div>
     </main>
   );
