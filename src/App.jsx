@@ -2,7 +2,13 @@ import Button from "./lessons/01-props/Button";
 import Badge from "./lessons/01-props/Badge";
 import Toggle from "./lessons/02-state/Toggle";
 import Accordion from "./lessons/02-state/Accordion";
+import Tabs from "./lessons/02-state/Tabs";
+import { useState } from "react";
+import Modal from "./lessons/02-state/Modal";
+
 export default function App() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <main>
       <h1>React Playground</h1>
@@ -40,10 +46,18 @@ export default function App() {
           상품 수령 후 7일 이내에 신청할 수 있습니다.
         </Accordion>
 
-        <Accordion question="배송비는 얼마인가요?">
-          상품별 배송비가 다릅니다.
-        </Accordion>
+        <Accordion question="배송비는 얼마인가요?">상품별 배송비가 다릅니다.</Accordion>
       </div>
+
+      <h2>02. State — 탭 메뉴</h2>
+      <Tabs />
+      <h2>02. State — 모달 팝업</h2>
+
+      <Button onClick={() => setIsOpen(true)}>모달 열기</Button>
+
+      <Modal isOpen={isOpen} title="삭제 확인" onClose={() => setIsOpen(false)}>
+        정말 삭제하시겠습니까?
+      </Modal>
     </main>
   );
 }
