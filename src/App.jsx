@@ -5,6 +5,13 @@ import Accordion from "./lessons/02-state/Accordion";
 import Tabs from "./lessons/02-state/Tabs";
 import { useState } from "react";
 import Modal from "./lessons/02-state/Modal";
+import FruitList from "./lessons/03-list/FruitList";
+import DynamicTabs from "./lessons/03-list/DynamicTabs";
+import ProductList from "./lessons/03-list/ProductList";
+import FilteredProducts from "./lessons/03-list/FilteredProducts";
+import TaskList from "./lessons/03-list/TaskList";
+import SearchProducts from "./lessons/03-list/SearchProducts";
+import ProductManager from "./lessons/03-list/ProductManager";
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +65,20 @@ export default function App() {
       <Modal isOpen={isOpen} title="삭제 확인" onClose={() => setIsOpen(false)}>
         정말 삭제하시겠습니까?
       </Modal>
+      <h2>03. List — 배열과 map()</h2>
+      <FruitList />
+      <h2>03. List — 데이터 기반 탭 메뉴</h2>
+      <DynamicTabs />
+      <h2>03. List — 상품 카드 리스트</h2>
+      <ProductList />
+      <h2>03. List — 카테고리 필터</h2>
+      <FilteredProducts />
+      <h2>03. List — 업무 상태 필터</h2>
+      <TaskList />
+      <h2>03. List — 상품 검색</h2>
+      <SearchProducts />
+      <h2>03. List — 상품 관리</h2>
+      <ProductManager />
     </main>
   );
 }
