@@ -22,7 +22,9 @@ export default function SelectForm() {
       <label htmlFor="message">문의 내용</label>
       <textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)} />
 
-      <button type="submit">문의 보내기</button>
+      <button type="submit" className="btn btn--primary">
+        문의 보내기
+      </button>
     </form>
   );
 }

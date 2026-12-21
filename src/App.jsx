@@ -121,13 +121,13 @@ const groups = [
       { id: "basic-form", label: "기본 입력 폼", component: BasicForm },
       { id: "validation-form", label: "유효성 검사", component: ValidationForm },
       { id: "choice-form", label: "체크박스와 라디오", component: ChoiceForm },
+      { id: "select-form", label: "셀렉트와 텍스트 영역", component: SelectForm },
     ],
   },
 ];
 
 export default function App() {
-  const [active, setActive] = useState("choice-form");
-
+  const [active, setActive] = useState("select-form");
   const currentGroup =
     groups.find((group) => group.items.some((item) => item.id === active)) || groups[0];
 
