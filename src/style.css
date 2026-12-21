@@ -721,3 +721,47 @@ body,
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* ChoiceForm */
+.choice-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.radio-list,
+.checkbox-list {
+  display: flex;
+  gap: 16px;
+}
+
+.radio-list {
+  flex-wrap: wrap;
+}
+
+.checkbox-list {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.choice-group input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}

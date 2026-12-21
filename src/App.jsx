@@ -19,8 +19,9 @@ import SearchProducts from "./lessons/03-list/SearchProducts";
 import TaskList from "./lessons/03-list/TaskList";
 
 import BasicForm from "./lessons/04-form/BasicForm";
-// import ChoiceForm from "./lessons/04-form/ChoiceForm";
+import ChoiceForm from "./lessons/04-form/ChoiceForm";
 import ValidationForm from "./lessons/04-form/ValidationForm";
+import SelectForm from "./lessons/04-form/SelectForm";
 
 // 공통 버튼 실습
 function ButtonDemo() {
@@ -119,7 +120,7 @@ const groups = [
     items: [
       { id: "basic-form", label: "기본 입력 폼", component: BasicForm },
       { id: "validation-form", label: "유효성 검사", component: ValidationForm },
-      // { id: "choice-form", label: "체크박스와 라디오", component: ChoiceForm },
+      { id: "choice-form", label: "체크박스와 라디오", component: ChoiceForm },
     ],
   },
 ];
