@@ -3,6 +3,7 @@ import { useState } from "react";
 export default function SelectForm() {
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState("");
+  const isValid = category !== "" && message.trim() !== "";
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -20,9 +21,13 @@ export default function SelectForm() {
       </select>
 
       <label htmlFor="message">문의 내용</label>
-      <textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)} />
-
-      <button type="submit" className="btn btn--primary">
+      <textarea
+        id="message"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        maxLength={100}
+      />
+      <button type="submit" disabled={!isValid} className="btn btn--primary">
         문의 보내기
       </button>
     </form>

@@ -23,6 +23,13 @@ import ChoiceForm from "./lessons/04-form/ChoiceForm";
 import ValidationForm from "./lessons/04-form/ValidationForm";
 import SelectForm from "./lessons/04-form/SelectForm";
 
+import BasicEffect from "./lessons/05-effect/BasicEffect";
+import TimerEffect from "./lessons/05-effect/TimerEffect";
+import LocalStorageEffect from "./lessons/05-effect/LocalStorageEffect";
+import FetchEffect from "./lessons/05-effect/FetchEffect";
+
+import BasicRef from "./lessons/06-ref/BasicRef";
+
 // 공통 버튼 실습
 function ButtonDemo() {
   return (
@@ -124,10 +131,46 @@ const groups = [
       { id: "select-form", label: "셀렉트와 텍스트 영역", component: SelectForm },
     ],
   },
+  {
+    title: "05. Effect",
+    items: [
+      {
+        id: "basic-effect",
+        label: "useEffect 기초",
+        component: BasicEffect,
+      },
+      {
+        id: "timer-effect",
+        label: "타이머와 Cleanup",
+        component: TimerEffect,
+      },
+      {
+        id: "local-storage-effect",
+        label: "localStorage",
+        component: LocalStorageEffect,
+      },
+      {
+        id: "fetch-effect",
+        label: "API 데이터 불러오기",
+        component: FetchEffect,
+      },
+    ],
+  },
+  {
+    title: "06. Ref",
+    items: [
+      {
+        id: "basic-ref",
+        label: "useRef 기초",
+        component: BasicRef,
+      },
+    ],
+  },
 ];
 
 export default function App() {
-  const [active, setActive] = useState("select-form");
+  const [active, setActive] = useState(groups.at(-1).items.at(-1).id);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const currentGroup =
     groups.find((group) => group.items.some((item) => item.id === active)) || groups[0];
 
@@ -139,11 +182,20 @@ export default function App() {
   return (
     <div className="playground">
       <header className="playground-header">
+        <button
+          type="button"
+          className="sidebar-toggle"
+          onClick={() => setIsSidebarOpen((prev) => !prev)}
+          aria-expanded={isSidebarOpen}
+          aria-label={isSidebarOpen ? "메뉴 접기" : "메뉴 펼치기"}
+        >
+          ☰
+        </button>
         <h1>React Playground</h1>
         <span>Coolming · React Study</span>
       </header>
 
-      <div className="playground-layout">
+      <div className={`playground-layout ${isSidebarOpen ? "" : "is-collapsed"}`}>
         <Sidebar groups={groups} active={active} onSelect={setActive} />
 
         <main className="playground-main">
