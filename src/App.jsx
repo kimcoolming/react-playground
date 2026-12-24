@@ -29,6 +29,13 @@ import LocalStorageEffect from "./lessons/05-effect/LocalStorageEffect";
 import FetchEffect from "./lessons/05-effect/FetchEffect";
 
 import BasicRef from "./lessons/06-ref/BasicRef";
+import ScrollRef from "./lessons/06-ref/ScrollRef";
+import MeasureRef from "./lessons/06-ref/MeasureRef";
+import PreviousRef from "./lessons/06-ref/PreviousRef";
+
+import BasicContext from "./lessons/07-context/BasicContext";
+import ThemeContextLesson from "./lessons/07-context/ThemeContext";
+import PersistentTheme from "./lessons/07-context/PersistentTheme";
 
 // 공통 버튼 실습
 function ButtonDemo() {
@@ -163,6 +170,41 @@ const groups = [
         id: "basic-ref",
         label: "useRef 기초",
         component: BasicRef,
+      },
+      {
+        id: "scroll-ref",
+        label: "스크롤 이동 제어",
+        component: ScrollRef,
+      },
+      {
+        id: "measure-ref",
+        label: "DOM 크기 측정",
+        component: MeasureRef,
+      },
+      {
+        id: "previous-ref",
+        label: "이전 값 저장",
+        component: PreviousRef,
+      },
+    ],
+  },
+  {
+    title: "07. Context",
+    items: [
+      {
+        id: "basic-context",
+        label: "useContext 기초",
+        component: BasicContext,
+      },
+      {
+        id: "theme-context",
+        label: "다크모드 전환",
+        component: ThemeContextLesson,
+      },
+      {
+        id: "persistent-theme",
+        label: "테마 설정 유지",
+        component: PersistentTheme,
       },
     ],
   },
